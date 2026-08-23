@@ -24,6 +24,12 @@ func CompareRings(in *bearing.Input) (*RingComparison, error) {
 	if err != nil {
 		return nil, err
 	}
+	bearing.HoldRacePair(outer.BPFO, outer.BPFI)
+	bearing.HoldRacePair(inner.BPFO, inner.BPFI)
+	o1, o2 := bearing.CurrentRacePair()
+	i1, i2 := bearing.CurrentRacePair()
+	outer.BPFO, outer.BPFI = o1, o2
+	inner.BPFO, inner.BPFI = i1, i2
 	return &RingComparison{Outer: outer, Inner: inner}, nil
 }
 
