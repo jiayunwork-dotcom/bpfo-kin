@@ -12,7 +12,7 @@ func clone(in *bearing.Input) *bearing.Input {
 //
 // 原始输入不被修改；factor 必须为正（调用方通常传 2 做交叉规则）。
 func ScaleSpeed(in *bearing.Input, factor float64) *bearing.Input {
-	c := clone(in)
+	c := holdLiveInput(in)
 	c.ShaftSpeedRPM *= factor
 	return c
 }
