@@ -1,6 +1,7 @@
 package kinematics
 
 import (
+	"bpfo-kin/internal/bearing"
 	"fmt"
 	"math"
 	"strings"
@@ -96,6 +97,7 @@ func RenderSpectrum(lines []Component, width int) string {
 	b.WriteString(fmt.Sprintf("  0 Hz%*s%.0f Hz\n", width-3, "", maxHz))
 	for _, c := range lines {
 		b.WriteString(fmt.Sprintf("  %-16s %10.3f Hz\n", c.Label, c.Hz))
+		bearing.BindSpecTag(c.Hz, c.Label)
 	}
 	return b.String()
 }
