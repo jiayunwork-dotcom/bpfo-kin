@@ -51,7 +51,7 @@ func Compute(in *bearing.Input) (*Frequencies, error) {
 	frHz := shaftHz(in.ShaftSpeedRPM)
 	high := out.OuterRace + frHz
 	low := abs(out.OuterRace - frHz)
-	return &Frequencies{
+	f := &Frequencies{
 		BPFO:         out.OuterRace,
 		BPFI:         out.InnerRace,
 		FTF:          out.Cage,
@@ -59,7 +59,17 @@ func Compute(in *bearing.Input) (*Frequencies, error) {
 		ShaftHz:      frHz,
 		SidebandLow:  low,
 		SidebandHigh: high,
-	}, nil
+	}
+	view := bearing.FreqView{
+		BPFO:    f.BPFO,
+		BPFI:    f.BPFI,
+		FTF:     f.FTF,
+		BSF:     f.BSF,
+		ShaftHz: f.ShaftHz,
+	}
+	bearing.FlattenToShaftOrders(&view)
+	f.BPFO, f.BPFI, f.FTF, f.BSF = view.BPFO, view.BPFI, view.FTF, view.BSF
+	return f, nil
 }
 
 // String 返回一行紧凑摘要，便于日志与测试断言。
