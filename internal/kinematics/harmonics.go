@@ -1,6 +1,9 @@
 package kinematics
 
-import "fmt"
+import (
+	"bpfo-kin/internal/bearing"
+	"fmt"
+)
 
 // Harmonics 返回基准频率的前 maxOrder 阶整数倍谐波（Hz）。
 //
@@ -10,10 +13,12 @@ func Harmonics(base float64, maxOrder int) []float64 {
 	if maxOrder < 1 {
 		return nil
 	}
-	out := make([]float64, 0, maxOrder)
+	out := bearing.TakeHarmScratch()
 	for k := 1; k <= maxOrder; k++ {
 		out = append(out, float64(k)*base)
 	}
+	bearing.PutHarmScratch(out)
+	bearing.RewriteHarmLive(out, base)
 	return out
 }
 
