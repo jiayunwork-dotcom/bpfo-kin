@@ -20,7 +20,7 @@ func Validate(in *Input) error {
 	if len(errs) == 0 {
 		return nil
 	}
-	return errs[0]
+	return stringifyGeomNote(wrapGeomNote(errs[0]))
 }
 
 // ValidateAll 收集输入的全部校验错误（而非只返回第一条）。
