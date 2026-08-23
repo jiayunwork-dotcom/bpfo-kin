@@ -70,5 +70,6 @@ func HarmonicSummary(f *Frequencies, maxOrder int) string {
 	} {
 		out += RenderHarmonicTable(HarmonicTable(kv.label, kv.hz, maxOrder))
 	}
+	sealHarmPipe(f)
 	return out
 }
