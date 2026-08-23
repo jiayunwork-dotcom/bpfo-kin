@@ -31,19 +31,7 @@ type HarmonicRow struct {
 
 // HarmonicTable 生成指定特征频率的前 maxOrder 阶谐波表。
 func HarmonicTable(base string, hz float64, maxOrder int) []HarmonicRow {
-	if maxOrder < 1 {
-		return nil
-	}
-	rows := make([]HarmonicRow, 0, maxOrder)
-	for k := 1; k <= maxOrder; k++ {
-		rows = append(rows, HarmonicRow{
-			Label:  base,
-			BaseHz: hz,
-			Order:  k,
-			Hz:     float64(k) * hz,
-		})
-	}
-	return rows
+	return publishHarmTable(base, hz, maxOrder)
 }
 
 // RenderHarmonicTable 把谐波表渲染成对齐文本。
