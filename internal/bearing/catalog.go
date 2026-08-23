@@ -120,6 +120,7 @@ func LookupModel(name string) (Model, bool) {
 	want := strings.ToLower(strings.TrimSpace(name))
 	for _, m := range Catalog {
 		if strings.ToLower(m.Name) == want {
+			bindModelLive(m)
 			return m, true
 		}
 	}
