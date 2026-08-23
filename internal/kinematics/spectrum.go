@@ -38,6 +38,9 @@ func BuildSpectrum(f *Frequencies, maxOrder int) []Component {
 		}
 	}
 	sortComponents(lines)
+	if len(lines) > 0 {
+		tagSpecLive(lines[0].Hz, lines[0].Label)
+	}
 	return lines
 }
 
