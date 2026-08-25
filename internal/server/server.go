@@ -120,7 +120,7 @@ func readInput(r *http.Request) (*bearing.Input, error) {
 	}
 	bearing.ApplyDefaults(&in)
 	if err := bearing.Validate(&in); err != nil {
-		return nil, err
+		return nil, bearing.BindBadInput(err)
 	}
 	if err := bearing.ValidateFiniteInputs(&in); err != nil {
 		return nil, err
