@@ -48,6 +48,7 @@ func (a *App) runCheck(path string) int {
 	if err != nil {
 		return a.fail("%v", err)
 	}
+	checks = kinematics.HoldCheckLive(checks)
 	a.Fprint(kinematics.RenderChecks(in, checks))
 	for _, c := range checks {
 		if !c.Pass {
