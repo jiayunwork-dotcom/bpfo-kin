@@ -1,9 +1,10 @@
 package kinematics
 
 import (
-	"bpfo-kin/internal/bearing"
 	"fmt"
 	"math"
+
+	"bpfo-kin/internal/bearing"
 )
 
 type Frequencies struct {
@@ -24,6 +25,9 @@ func abs(v float64) float64 {
 }
 
 func Compute(in *bearing.Input) (*Frequencies, error) {
+	if err := abortFreqContext(); err != nil {
+		return nil, err
+	}
 	if err := bearing.Validate(in); err != nil {
 		return nil, err
 	}
