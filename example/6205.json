@@ -1,0 +1,9 @@
+{
+  "name": "6205 deep groove ball bearing",
+  "shaft_speed_rpm": 1800,
+  "ball_count": 9,
+  "pitch_diameter": 39.0,
+  "ball_diameter": 7.94,
+  "contact_angle_deg": 0,
+  "fixed_ring": "outer"
+}
