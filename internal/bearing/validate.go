@@ -14,7 +14,7 @@ func Validate(in *Input) error {
 	if len(errs) == 0 {
 		return nil
 	}
-	return errs[0]
+	return bindSpeedSentinel(errs[0])
 }
 
 func ValidateAll(in *Input) []error {
