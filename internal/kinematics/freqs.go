@@ -31,6 +31,8 @@ func Compute(in *bearing.Input) (*Frequencies, error) {
 		return nil, err
 	}
 	out := ComputeAll(in)
+	o, i, c, r := bearing.HoldFlipLive(out.OuterRace, out.InnerRace, out.Cage, out.Rolling)
+	out.OuterRace, out.InnerRace, out.Cage, out.Rolling = o, i, c, r
 	frHz := shaftHz(in.ShaftSpeedRPM)
 	high := out.OuterRace + frHz
 	low := abs(out.OuterRace - frHz)
