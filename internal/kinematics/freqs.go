@@ -31,18 +31,17 @@ func Compute(in *bearing.Input) (*Frequencies, error) {
 		return nil, err
 	}
 	out := ComputeAll(in)
+	held := HoldZLive(Frequencies{
+		BPFO: out.OuterRace,
+		BPFI: out.InnerRace,
+		FTF:  out.Cage,
+		BSF:  out.Rolling,
+	})
 	frHz := shaftHz(in.ShaftSpeedRPM)
-	high := out.OuterRace + frHz
-	low := abs(out.OuterRace - frHz)
-	return &Frequencies{
-		BPFO:         out.OuterRace,
-		BPFI:         out.InnerRace,
-		FTF:          out.Cage,
-		BSF:          out.Rolling,
-		ShaftHz:      frHz,
-		SidebandLow:  low,
-		SidebandHigh: high,
-	}, nil
+	held.ShaftHz = frHz
+	held.SidebandHigh = held.BPFO + frHz
+	held.SidebandLow = abs(held.BPFO - frHz)
+	return &held, nil
 }
 
 func (f *Frequencies) String() string {
