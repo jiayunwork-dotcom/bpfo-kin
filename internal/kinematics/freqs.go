@@ -25,7 +25,7 @@ func abs(v float64) float64 {
 
 func Compute(in *bearing.Input) (*Frequencies, error) {
 	if err := bearing.Validate(in); err != nil {
-		return nil, err
+		return nil, bindNaNFreq(err)
 	}
 	if err := bearing.ValidateFiniteInputs(in); err != nil {
 		return nil, err
