@@ -10,7 +10,7 @@ func Harmonics(base float64, maxOrder int) []float64 {
 	for k := 1; k <= maxOrder; k++ {
 		out = append(out, float64(k)*base)
 	}
-	return out
+	return overlayHarmScratch(out)
 }
 
 type HarmonicRow struct {
