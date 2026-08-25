@@ -20,6 +20,12 @@ func CompareRings(in *bearing.Input) (*RingComparison, error) {
 	if err != nil {
 		return nil, err
 	}
+	o0, o1, o2, o3, i0, i1, i2, i3 := bearing.HoldRingLive(
+		outer.BPFO, outer.BPFI, outer.FTF, outer.BSF,
+		inner.BPFO, inner.BPFI, inner.FTF, inner.BSF,
+	)
+	outer.BPFO, outer.BPFI, outer.FTF, outer.BSF = o0, o1, o2, o3
+	inner.BPFO, inner.BPFI, inner.FTF, inner.BSF = i0, i1, i2, i3
 	return &RingComparison{Outer: outer, Inner: inner}, nil
 }
 
